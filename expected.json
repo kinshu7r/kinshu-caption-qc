@@ -1,0 +1,18 @@
+{
+  "cues": [
+    {
+      "cue": 1,
+      "cps": 7.0,
+      "issues": []
+    },
+    {
+      "cue": 2,
+      "cps": 30.0,
+      "issues": [
+        "overlap",
+        "long_line",
+        "fast_reading"
+      ]
+    }
+  ]
+}
