@@ -1,19 +1,40 @@
-# Caption QC
+# Check SRT subtitles with Caption QC
 
-Flag overlapping cues, lines that are too long, and fast-reading subtitles.
+Flag overlapping cues, long subtitle lines, and high reading speeds before delivering a Reel, Short, or client video.
 
-## Run locally
+## Run the included example
 
-Requires Python 3.10 or newer. No external packages or accounts are required.
+From the repository root, use Python 3.10 or newer:
 
 ```sh
 python3 scripts/run.py example.json
 python3 check.py
 ```
 
-The command prints JSON to standard output. Use `example.json` as an input template and compare
-its results with `expected.json`. Invalid input exits with code 2.
+The [example](example.json) reports cue 2 at **30 characters per second**, with an overlap, a long line, and a reading-speed flag. Compare the full JSON output with [expected.json](expected.json).
 
-## Input and interpretation
+## Check your own subtitle export
 
-Paste SubRip text into the srt string. Use optional positive max_line and max_cps values (defaults 42 and 18). Character counts include spaces inside each line. HTML tags count as text. Overlap is measured against the latest end of earlier cues in file order.
+Export your captions as a UTF-8 `.srt` file and save it as `captions.srt` in the repository directory. Convert it to the tool's JSON input and run the check:
+
+```sh
+python3 - <<'PY' > captions-input.json
+import json
+from pathlib import Path
+
+srt = Path("captions.srt").read_text(encoding="utf-8-sig")
+print(json.dumps({"srt": srt, "max_line": 42, "max_cps": 18}, ensure_ascii=True))
+PY
+
+python3 scripts/run.py captions-input.json
+```
+
+Use `max_line` for the maximum characters on one line and `max_cps` for the maximum characters per second. The defaults are 42 and 18. Adjust them to match your client's delivery requirements.
+
+| Flag | What to review |
+| --- | --- |
+| `overlap` | The cue starts before the latest end time of earlier cues in file order. Check cue order and timing. |
+| `long_line` | A line exceeds `max_line`. Wrap it at a natural break or shorten it. |
+| `fast_reading` | The cue exceeds `max_cps`. Consider a longer display time or tighter wording. |
+
+Counts include spaces and any inline markup in the subtitle text. Review the final line breaks and placement in the video preview before export. Invalid input exits with code 2.
