@@ -38,3 +38,30 @@ Use `max_line` for the maximum characters on one line and `max_cps` for the maxi
 | `fast_reading` | The cue exceeds `max_cps`. Consider a longer display time or tighter wording. |
 
 Counts include spaces and any inline markup in the subtitle text. Review the final line breaks and placement in the video preview before export. Invalid input exits with code 2.
+
+## Example result
+
+Run `python3 scripts/run.py example.json` from the repository root. The included sample produces this output.
+
+```json
+{
+  "cues": [
+    {
+      "cue": 1,
+      "cps": 7.0,
+      "issues": []
+    },
+    {
+      "cue": 2,
+      "cps": 30.0,
+      "issues": [
+        "overlap",
+        "long_line",
+        "fast_reading"
+      ]
+    }
+  ]
+}
+```
+
+[Report a problem or propose a change](CONTRIBUTING.md)
